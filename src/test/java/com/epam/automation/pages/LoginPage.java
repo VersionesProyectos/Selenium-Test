@@ -2,119 +2,102 @@ package com.epam.automation.pages;
 
 import com.epam.automation.base.BasePage;
 import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 
 public class LoginPage extends BasePage {
 
 
-    @FindBy(css = "div.a-alert-content")
-    private WebElement errorMessageBox;
+    @FindBy(id = "user-name")
+    private WebElement userNameField;
 
-    @FindBy(xpath ="//input[@name='login']")
-    private WebElement emailInput;
+    @FindBy(id = "password")
+    private WebElement passwordField;
 
-    @FindBy(xpath="//input[@name='password']")
-    private WebElement passwordInput;
-
-    @FindBy(xpath = "//form//button[@type='submit']")
-    private WebElement signInSubmit;
-
-
-    @FindBy(xpath = "//span[starts-with(text(),'Hi,')]")
-    private WebElement userGreeting;
-
-    @FindBy(xpath = "//button[text()='Login']") // boton login visible antes de loguear
+    @FindBy(id = "login-button")
     private WebElement loginButton;
 
-    @FindBy(xpath = "//a[text()='Logout']")
-    private WebElement logoutButton;
+    @FindBy(css = "[data-test='error']")
+    private WebElement errorMenssage;
 
+    @FindBy(className = "title")
+    private WebElement productsTitle;// aparece cuando el login es exitoso
 
 
     public LoginPage(WebDriver driver) {
         super(driver);
     }
 
-    public void enterEmail(String email) {
-        wait.until(ExpectedConditions.elementToBeClickable(emailInput));
-        sendKeys(emailInput, email);
-    }
-
-//    public void clickContinue() {
-//        click(submitContinue);
+//    private void enterUserName(String userName) {
+//        wait.until(ExpectedConditions.elementToBeClickable(userNameField));
+//        sendKeys(userNameField, userName);
+//    }
+//    private void enterPassword(String password) {
+//        sendKeys(passwordField, password);
+//    }
+//    private void clickSignIn() {
+//        click(loginButton);
+//    }
+//    public void login(String userName, String password) {
+//        enterUserName(userName);
+//        enterPassword(password);
+//        clickSignIn();
+//
+//        if (isErrorMessageDisplayed()) {
+//            System.out.println("⚠️ Error mostrado: " + getErrorMassagetext());
+//        } else if (!isLoginSucessful()) {
+//            throw new IllegalStateException("Login failed: No se pudo determinar el estado del login.");
+//        }
+//
 //    }
 
-    public void enterPassword(String password) {
-        sendKeys(passwordInput, password);
+    public void login(String userName, String password) {
+
+        wait.until(ExpectedConditions.visibilityOf(userNameField)).clear();
+        userNameField.sendKeys(userName);
+
+        wait.until(ExpectedConditions.visibilityOf(passwordField)).clear();
+        passwordField.sendKeys(password);
+
+        loginButton.click();
     }
 
-    public void clickSignIn() {
-        click(signInSubmit);
-    }
-
-    public void login(String email, String password) {
-        enterEmail(email);
-        //clickContinue();
-        enterPassword(password);
-        clickSignIn();
-
-        if (isErrorMessageDisplayed()) {
-            throw new IllegalStateException("Login failed: " + getErrorMessage());
-        }
-    }
-
-    public boolean isErrorMessageDisplayed() {
-        return isDisplayed(errorMessageBox);
-    }
-
-    public String getErrorMessage() {
-        return isErrorMessageDisplayed() ? getText(errorMessageBox) : "";
-    }
-
+    // ✅ Validar que la página de login está cargada correctamente
     public boolean isLoginPageDisplayed() {
         try {
-            // Opción 1: Revisar un elemento único de la página
-            return isDisplayed(emailInput);
+            return userNameField.isDisplayed() && passwordField.isDisplayed() && loginButton.isDisplayed();
         } catch (Exception e) {
             return false;
         }
     }
 
-
-    // Método para verificar login exitoso
-    public boolean isLoginSuccessful() {
+    //login exitoso
+    public boolean isLoginSucessful() {
         try {
-            return userGreeting.isDisplayed();
-        } catch (NoSuchElementException e) {
+            return productsTitle.isDisplayed();
+        } catch (Exception e) {
             return false;
         }
     }
 
-    public void logout() {
-        logoutButton.click();
-    }
-
-
-    public boolean isLoggedIn() {
+    // Valida que se muestra un mensaje de error
+    public boolean isErrorMessageDisplayed() {
         try {
-            return userGreeting.isDisplayed() && logoutButton.isDisplayed();
-        } catch (NoSuchElementException e) {
+            wait.until(ExpectedConditions.visibilityOf(errorMenssage));
+            return errorMenssage.isDisplayed();
+        } catch (Exception e) {
             return false;
         }
     }
 
-    public boolean isLoggedOut() {
+    //Obtiene el error mensaje
+    public String getErrorMassagetext() {
         try {
-            return loginButton.isDisplayed() && !logoutButton.isDisplayed();
-        } catch (NoSuchElementException e) {
-            return true; // logoutButton no existe → ya salió
+            return errorMenssage.getText();
+        } catch (Exception e) {
+            return "No error found";
         }
     }
 }

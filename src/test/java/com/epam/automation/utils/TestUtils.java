@@ -7,9 +7,13 @@ import org.openqa.selenium.WebDriver;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 
 public class TestUtils {
 
@@ -66,4 +70,52 @@ public class TestUtils {
         if (input == null) return "";
         return input.replaceAll("[^0-9]", "");
     }
+
+    // Seleccionar una opción visible en un dropdown
+    public static void selectByVisibleText(WebElement element, String visibleText) {
+        Select select = new Select(element);
+        select.selectByVisibleText(visibleText);
+    }
+
+    // Seleccionar por valor (opcional)
+    public static void selectByValue(WebElement element, String value) {
+        Select select = new Select(element);
+        select.selectByValue(value);
+    }
+
+    // Seleccionar por índice (opcional)
+    public static void selectByIndex(WebElement element, int index) {
+        Select select = new Select(element);
+        select.selectByIndex(index);
+    }
+
+
+    // Convierte cualquier lista de WebElement a lista de Strings
+    public static List<String> getTextFromElements(List<WebElement> elements) {
+        List<String> texts = new ArrayList<>();
+        for (WebElement e : elements) {
+            texts.add(e.getText());
+        }
+        return texts;
+    }
+
+
+    // Convierte cualquier lista de WebElement a lista de Doubles
+    public static List<Double> getDoubleFromElements(List<WebElement> elements) {
+        List<Double> prices = new ArrayList<>();
+        for (WebElement price : elements) {
+            prices.add(Double.parseDouble(price.getText().replace("$", "")));
+        }
+        return prices;
+    }
+
+    public static WebElement findElementByText(List<WebElement> elements, String text) {
+        return elements.stream()
+                .filter(el -> el.getText().equalsIgnoreCase(text))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Element no found: " + text));
+    }
 }
+
+
+

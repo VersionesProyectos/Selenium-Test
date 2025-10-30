@@ -1,6 +1,5 @@
 package com.epam.automation.tests;
 
-import com.epam.automation.pages.HomePage;
 import com.epam.automation.utils.TestUtils;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -16,17 +15,18 @@ import java.time.Duration;
 public class BaseTest {
 
     protected WebDriver driver;
-    protected static final String BASE_URL =
+    protected static final String BASE_URL = "https://www.saucedemo.com/";
             //"https://www.amazon.com/-/es/ap/signin?openid.pape.max_auth_age=0&openid.return_to=https%3A%2F%2Fwww.amazon.com%2F%3Fref_%3Dnav_signin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=usflex&openid.mode=checkid_setup&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0";
             //"https://www.tutorialspoint.com/selenium/practice/login.php";
-    "https://buggy.justtestit.org/";
+            //"https://buggy.justtestit.org/";
+
 
     @Parameters({"browser"})
     @BeforeMethod
     public void setup(@Optional("chrome") String browser) {
         driver = initializeDriver(browser);
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.get(BASE_URL);
     }
 

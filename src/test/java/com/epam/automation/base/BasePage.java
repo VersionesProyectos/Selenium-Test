@@ -14,7 +14,7 @@ public class BasePage {
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(3));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
     }
 
@@ -24,14 +24,22 @@ public class BasePage {
         element.click();
     }
 
-    protected void sendKeys(WebElement element, String text) {
-        wait.until(ExpectedConditions.visibilityOf(element));
-        element.clear();
+//    protected void sendKeys(WebElement element, String text) {
+//        wait.until(ExpectedConditions.visibilityOf(element));
+//        element.clear();
+//
+//        if (text != null && !text.isEmpty()) {
+//            element.sendKeys(text);
+//        } else {
+//            throw new IllegalArgumentException("Text to send cannot be null or empty");
+//        }
+//    }
 
+
+    public void sendKeys(WebElement element, String text) {
+        element.clear();
         if (text != null && !text.isEmpty()) {
             element.sendKeys(text);
-        } else {
-            throw new IllegalArgumentException("Text to send cannot be null or empty");
         }
     }
 
